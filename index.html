@@ -1,380 +1,530 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Sánchez | Desarrollador web full stack</title>
-  <meta name="description" content="Portafolio de David Alejandro Sánchez Vital, desarrollador web full stack y estudiante de Ingeniería en Informática en el ITESI. Tiendas en línea, sistemas administrativos y sitios web con PHP, MySQL y JavaScript.">
-  <meta name="author" content="David Alejandro Sánchez Vital">
-  <meta name="theme-color" content="#1A1E3A">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>David Alejandro Sánchez Vital | Desarrollador web y móvil</title>
+  <meta name="description" content="Portafolio de David Alejandro Sánchez Vital, estudiante de Ingeniería en Informática del ITESI: desarrollo web y móvil con PHP, JavaScript, MySQL y C#.">
+  <meta name="theme-color" content="#04060d">
+  <script>document.documentElement.classList.add('das-js');</script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="das" id="das-inicio">
 
-  <div class="pagina">
-    <!-- Hero / presentación: fijo a la izquierda en escritorio -->
-    <header class="hero">
-      <div class="hero-marca" aria-hidden="true">DS</div>
-      <h1 class="hero-nombre">David Alejandro Sánchez Vital</h1>
-      <p class="hero-titulo">Desarrollador web full stack</p>
-      <p class="hero-propuesta">Construyo tiendas en línea, sistemas administrativos y sitios web con PHP, MySQL y JavaScript, desde la base de datos hasta la publicación.</p>
+  <a class="das-skip" href="#das-contenido">Saltar al contenido</a>
 
-      <div class="hero-acciones">
-        <a class="boton boton-principal" href="docs/CV_David_Sanchez_Vital.pdf" download>Descargar CV (PDF)</a>
-        <a class="boton" href="#contacto">Contactarme</a>
-        <a class="boton" href="https://github.com/alejandrosanch3z010-ui" target="_blank" rel="noopener">GitHub</a>
-      </div>
-
-      <nav class="hero-nav" aria-label="Secciones">
-        <ul>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#stack">Stack y habilidades</a></li>
-          <li><a href="#trayectoria">Trayectoria</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </nav>
-
-      <p class="hero-ubicacion">Irapuato, Guanajuato. Abierto a prácticas profesionales y proyectos freelance.</p>
-    </header>
-
-    <main id="contenido">
-      <!-- Catálogo de proyectos -->
-      <section id="proyectos" class="seccion" aria-labelledby="titulo-proyectos">
-        <h2 id="titulo-proyectos">Proyectos</h2>
-        <p class="seccion-intro">Sistemas y sitios que he desarrollado en la carrera, solo o con mi equipo Mala Fama Crew. En los dos primeros puedes abrir el caso completo.</p>
-
-        <article class="proyecto" style="--tono:#2B1E5C; --tono-claro:#E7E1FF">
-          <figure class="proyecto-imagen">
-            <img src="assets/img/proyectos/malafama-inicio.webp" width="1280" height="625" alt="Página de inicio de Mala Fama Games con carrusel de portadas de juegos de PS5" loading="lazy" decoding="async">
-          </figure>
-          <div class="proyecto-cuerpo">
-            <h3>Mala Fama Games</h3>
-            <p class="proyecto-meta">Proyecto final en equipo, 2026. Coordiné el desarrollo.</p>
-            <p>Tienda en línea de juegos de PS5 en físico y digital. Resuelve la venta completa: catálogo con filtros, preventas con contador, carrito, pagos simulados, puntos de recompensa y un panel para administrar inventario, pedidos e informes.</p>
-            <ul class="etiquetas" aria-label="Tecnologías">
-              <li>PHP</li><li>MySQL</li><li>JavaScript</li><li>API REST</li><li>GSAP</li><li>Git</li>
-            </ul>
-            <div class="proyecto-enlaces">
-              <button class="enlace-caso" type="button" data-abrir="caso-malafama">Ver caso completo</button>
-              <a href="https://github.com/alejandrosanch3z010-ui/malafama-games" target="_blank" rel="noopener">Repositorio</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="proyecto" style="--tono:#1F4FA8; --tono-claro:#E1EBFF">
-          <figure class="proyecto-imagen">
-            <img src="assets/img/proyectos/peoplelink-dashboard.webp" width="1280" height="625" alt="Dashboard de PeopleLink con totales de empleados, usuarios y asistencias y gráficas" loading="lazy" decoding="async">
-          </figure>
-          <div class="proyecto-cuerpo">
-            <h3>PeopleLink</h3>
-            <p class="proyecto-meta">Sistema empresarial, 2026.</p>
-            <p>Gestor de empleados para una empresa: perfiles, asistencias, permisos, nóminas y reportes exportables a Excel, con roles de empleado, gerente y administrador. Fue el sistema mejor protegido de la clase en la evaluación de ataques.</p>
-            <ul class="etiquetas" aria-label="Tecnologías">
-              <li>PHP</li><li>MySQL</li><li>Bootstrap 5</li><li>Chart.js</li><li>Seguridad</li>
-            </ul>
-            <div class="proyecto-enlaces">
-              <button class="enlace-caso" type="button" data-abrir="caso-peoplelink">Ver caso completo</button>
-              <a href="https://github.com/alejandrosanch3z010-ui/peoplelink" target="_blank" rel="noopener">Repositorio</a>
-              <a href="https://minimalcodetest.com/deisi/empleados1/empleados1/login.php" target="_blank" rel="noopener">Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="proyecto" style="--tono:#C8242F; --tono-claro:#FFE3E1">
-          <figure class="proyecto-imagen">
-            <img src="assets/img/proyectos/codex616-inicio.webp" width="1280" height="625" alt="Portada de Códex 616 con el título Héroes que saltan del cómic y una tarjeta de Spider-Man" loading="lazy" decoding="async">
-          </figure>
-          <div class="proyecto-cuerpo">
-            <h3>Códex 616</h3>
-            <p class="proyecto-meta">Sitio publicado, 2026.</p>
-            <p>Archivo interactivo de 22 personajes de Marvel. Cada ficha combina una tarjeta 2D por capas con un modelo 3D que se puede girar, filtros por categoría, buscador y una sección de favoritos.</p>
-            <ul class="etiquetas" aria-label="Tecnologías">
-              <li>JavaScript</li><li>Three.js</li><li>HTML</li><li>CSS</li><li>Hostinger</li>
-            </ul>
-            <div class="proyecto-enlaces">
-              <a href="https://github.com/alejandrosanch3z010-ui/codex-616" target="_blank" rel="noopener">Repositorio</a>
-              <a href="https://codex616.malafamacrew.com/" target="_blank" rel="noopener">Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="proyecto" style="--tono:#9C7A35; --tono-claro:#F6ECD6">
-          <figure class="proyecto-imagen">
-            <img src="assets/img/proyectos/hotel-nebula-inicio.webp" width="1280" height="625" alt="Portada de Hotel Nébula con la fachada del hotel de noche" loading="lazy" decoding="async">
-          </figure>
-          <div class="proyecto-cuerpo">
-            <h3>Hotel Nébula</h3>
-            <p class="proyecto-meta">Sitio web, 2026.</p>
-            <p>Sitio para un hotel boutique ficticio en Irapuato. Presenta cuatro tipos de habitación con galería y permite solicitar una reservación con cálculo del total estimado según noches y huéspedes.</p>
-            <ul class="etiquetas" aria-label="Tecnologías">
-              <li>PHP</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
-            </ul>
-            <div class="proyecto-enlaces">
-              <a href="https://github.com/alejandrosanch3z010-ui/hotel-nebula" target="_blank" rel="noopener">Repositorio</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="proyecto" style="--tono:#B31F78; --tono-claro:#FFE0F1">
-          <figure class="proyecto-imagen">
-            <img src="assets/img/proyectos/arte-urbano-portada.webp" width="1280" height="625" alt="Portada de la galería de arte urbano con un búho en estilo grafiti" loading="lazy" decoding="async">
-          </figure>
-          <div class="proyecto-cuerpo">
-            <h3>Galería de arte urbano</h3>
-            <p class="proyecto-meta">Museo virtual, 2026.</p>
-            <p>Landing page tipo museo sobre el arte urbano: características, exponentes, obras y línea del tiempo, con una interfaz que imita los muros, el aerosol y los carteles del movimiento.</p>
-            <ul class="etiquetas" aria-label="Tecnologías">
-              <li>PHP</li><li>HTML</li><li>CSS</li><li>Diseño UI</li>
-            </ul>
-            <div class="proyecto-enlaces">
-              <a href="https://github.com/alejandrosanch3z010-ui/arte-urbano" target="_blank" rel="noopener">Repositorio</a>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- Stack tecnológico -->
-      <section id="stack" class="seccion" aria-labelledby="titulo-stack">
-        <h2 id="titulo-stack">Stack y habilidades</h2>
-        <p class="seccion-intro">Herramientas que he usado en proyectos reales, agrupadas por área.</p>
-
-        <div class="stack">
-          <div class="stack-grupo">
-            <h3>Lenguajes</h3>
-            <ul><li>PHP</li><li>JavaScript</li><li>SQL</li><li>Python</li><li>C# (aprendiendo)</li></ul>
-          </div>
-          <div class="stack-grupo">
-            <h3>Desarrollo web</h3>
-            <ul><li>HTML5 y CSS3</li><li>APIs REST</li><li>Sesiones, roles y permisos</li><li>Bootstrap</li><li>Chart.js</li><li>GSAP</li><li>Three.js</li></ul>
-          </div>
-          <div class="stack-grupo">
-            <h3>Bases de datos</h3>
-            <ul><li>MySQL / MariaDB</li><li>SQL Server</li><li>Modelo entidad-relación</li><li>Normalización</li><li>SSIS</li></ul>
-          </div>
-          <div class="stack-grupo">
-            <h3>Seguridad</h3>
-            <ul><li>Consultas parametrizadas (PDO)</li><li>Cifrado de contraseñas</li><li>Respaldos</li><li>Bitácoras de auditoría</li></ul>
-          </div>
-          <div class="stack-grupo">
-            <h3>Servidores y despliegue</h3>
-            <ul><li>XAMPP</li><li>Hostinger (dominio y subdominios)</li><li>Windows Server</li><li>Ubuntu Server</li><li>VirtualBox</li></ul>
-          </div>
-          <div class="stack-grupo">
-            <h3>Apps, hardware y herramientas</h3>
-            <ul><li>.NET MAUI</li><li>Asistentes de voz y TV inteligente</li><li>Git y GitHub</li><li>VS Code</li><li>Visual Studio</li><li>Canva</li></ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Trayectoria -->
-      <section id="trayectoria" class="seccion" aria-labelledby="titulo-trayectoria">
-        <h2 id="titulo-trayectoria">Trayectoria y formación</h2>
-
-        <ol class="linea">
-          <li>
-            <span class="linea-fecha">2023 – 2027</span>
-            <div>
-              <h3>Ingeniería en Informática, ITESI</h3>
-              <p>Instituto Tecnológico Superior de Irapuato. Cursando séptimo semestre, con enfoque en desarrollo web, bases de datos y servidores.</p>
-            </div>
-          </li>
-          <li>
-            <span class="linea-fecha">2026</span>
-            <div>
-              <h3>Sistema más seguro de la clase</h3>
-              <p>PeopleLink resistió los ataques de otro equipo y de estudiantes de Sistemas en la evaluación final; lo recuperé en minutos con respaldos y bitácora.</p>
-            </div>
-          </li>
-          <li>
-            <span class="linea-fecha">2025</span>
-            <div>
-              <h3>Aplicación para agricultores</h3>
-              <p>Propuesta para registrar mediciones de suelo y sugerir qué sembrar según el clima, expuesta ante un panel de maestros.</p>
-            </div>
-          </li>
-          <li>
-            <span class="linea-fecha">2024</span>
-            <div>
-              <h3>Proyecto de Desarrollo Sustentable</h3>
-              <p>Representación de China con un dragón construido en equipo para la feria de la materia.</p>
-            </div>
-          </li>
-          <li>
-            <span class="linea-fecha">2023</span>
-            <div>
-              <h3>Staff de la Semana Tecnológica del ITESI</h3>
-              <p>Apoyo en la organización del evento institucional durante el primer semestre.</p>
-            </div>
-          </li>
-          <li>
-            <span class="linea-fecha">2019 – 2023</span>
-            <div>
-              <h3>Bachillerato, CECyTE No. 1 Irapuato</h3>
-              <p>Al terminar cumplí también mi servicio militar.</p>
-            </div>
-          </li>
-          <li>
-            <span class="linea-fecha">2018</span>
-            <div>
-              <h3>Feria de ciencias, Secundaria Técnica No. 5</h3>
-              <p>Staff y encargado de los experimentos del grupo.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Contacto -->
-      <section id="contacto" class="seccion" aria-labelledby="titulo-contacto">
-        <h2 id="titulo-contacto">Contacto</h2>
-        <p class="seccion-intro">¿Tienes un proyecto o una vacante? Escríbeme y te respondo en menos de 48 horas.</p>
-
-        <div class="contacto">
-          <form id="form-contacto" class="formulario" novalidate>
-            <div class="campo">
-              <label for="nombre">Nombre</label>
-              <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="3" data-error="error-nombre">
-              <p id="error-nombre" class="error" hidden>Escribe tu nombre (mínimo 3 letras).</p>
-            </div>
-            <div class="campo">
-              <label for="correo">Correo</label>
-              <span id="pista-correo" class="pista">Ejemplo: tu@empresa.com</span>
-              <input id="correo" name="correo" type="email" autocomplete="email" required aria-describedby="pista-correo" data-error="error-correo">
-              <p id="error-correo" class="error" hidden>Escribe un correo con el formato tu@empresa.com.</p>
-            </div>
-            <div class="campo">
-              <label for="asunto">Asunto</label>
-              <select id="asunto" name="asunto" required data-error="error-asunto">
-                <option value="">Elige una opción</option>
-                <option>Vacante o prácticas</option>
-                <option>Proyecto freelance</option>
-                <option>Otro</option>
-              </select>
-              <p id="error-asunto" class="error" hidden>Elige el motivo de tu mensaje.</p>
-            </div>
-            <div class="campo">
-              <label for="mensaje">Mensaje</label>
-              <textarea id="mensaje" name="mensaje" rows="5" required minlength="20" data-error="error-mensaje"></textarea>
-              <p id="error-mensaje" class="error" hidden>Escribe un mensaje de al menos 20 caracteres.</p>
-            </div>
-            <button class="boton boton-principal" type="submit">Enviar mensaje</button>
-            <p id="estado-form" class="estado" role="status"></p>
-          </form>
-
-          <ul class="enlaces-pro">
-            <li><a href="mailto:alejandrosanch3z010@gmail.com">alejandrosanch3z010@gmail.com</a></li>
-            <li><a href="https://github.com/alejandrosanch3z010-ui" target="_blank" rel="noopener">GitHub: alejandrosanch3z010-ui</a></li>
-            <li><a href="https://www.linkedin.com/in/david-sanchez-vital" target="_blank" rel="noopener">LinkedIn: david-sanchez-vital</a></li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer class="pie">
-      <p>© 2026 David Alejandro Sánchez Vital. Hecho a mano con HTML, CSS y JavaScript.</p>
-    </footer>
+  <!-- Capas de fondo -->
+  <div class="das-bg" aria-hidden="true">
+    <div class="das-bg__glows"></div>
+    <div class="das-bg__stars"></div>
+    <div class="das-bg__grid"></div>
+    <div class="das-bg__cursor"></div>
   </div>
 
-  <!-- Caso completo: Mala Fama Games -->
-  <dialog id="caso-malafama" class="caso" closedby="any" aria-labelledby="caso-malafama-titulo">
-    <div class="caso-contenido" style="--tono:#2B1E5C; --tono-claro:#E7E1FF">
-      <button class="caso-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
-      <h2 id="caso-malafama-titulo">Mala Fama Games</h2>
-      <p class="caso-resumen">Proyecto final de la materia de software: un punto de venta en línea especializado en juegos de PS5, hecho por cuatro integrantes con Git y revisado en avances semanales.</p>
+  <!-- Encabezado flotante -->
+  <header class="das-header">
+    <nav class="das-nav" aria-label="Principal">
+      <a class="das-brand" href="#das-inicio" aria-label="Inicio">
+        <span class="das-brand__mark">DS</span>
+        <span class="das-brand__name">David Sánchez</span>
+      </a>
+      <button class="das-menu-btn" type="button" aria-expanded="false" aria-controls="das-menu" aria-label="Abrir menú">
+        <svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#menu"></use></svg>
+      </button>
+      <div class="das-menu" id="das-menu">
+        <ul class="das-menu__list">
+          <li><a href="#das-proyectos">Proyectos</a></li>
+          <li><a href="#das-habilidades">Habilidades</a></li>
+          <li><a href="#das-trayectoria">Trayectoria</a></li>
+          <li><a href="#das-contacto">Contacto</a></li>
+        </ul>
+        <a class="das-btn das-btn--neon das-btn--sm" href="docs/cv-david-sanchez-vital.pdf" download>
+          <svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#descarga"></use></svg>
+          Descargar CV
+        </a>
+      </div>
+    </nav>
+  </header>
 
-      <ul class="metricas">
-        <li><strong>29</strong> commits de 4 integrantes</li>
-        <li><strong>21</strong> juegos con versiones Estándar, Deluxe y Ultimate</li>
-        <li><strong>44</strong> casos en la bitácora de pruebas</li>
-        <li><strong>3</strong> roles: administrador, empleado y cliente</li>
-      </ul>
+  <main id="das-contenido" tabindex="-1">
 
-      <h3>Arquitectura</h3>
-      <figure class="arquitectura">
-        <svg viewBox="0 0 640 210" role="img" aria-labelledby="arq-mf-t">
-          <title id="arq-mf-t">El navegador consume páginas PHP y la API REST; ambas usan la misma lógica y la base de datos MySQL</title>
-          <g class="nodo"><rect x="10" y="80" width="130" height="50" rx="8"/><text x="75" y="110">Navegador</text></g>
-          <g class="nodo"><rect x="210" y="20" width="180" height="50" rx="8"/><text x="300" y="50">Páginas PHP</text></g>
-          <g class="nodo"><rect x="210" y="140" width="180" height="50" rx="8"/><text x="300" y="170">API REST /api</text></g>
-          <g class="nodo"><rect x="460" y="80" width="170" height="50" rx="8"/><text x="545" y="110">MySQL + .env</text></g>
-          <path class="flecha" d="M140 100 L205 50 M140 110 L205 165 M390 45 L455 100 M390 165 L455 115"/>
-        </svg>
-        <figcaption>Las páginas de la tienda y la API comparten la lógica en <code>includes/</code> y se conectan a MySQL con credenciales en <code>.env</code>. La API se enruta desde <code>api/enrutador.php</code>.</figcaption>
-      </figure>
-
-      <h3>Retos que resolvimos</h3>
-      <ul class="lista">
-        <li><strong>Commits de todo el equipo desde una sola computadora.</strong> Configuramos la identidad de Git de cada integrante antes de cada commit en VS Code, para que el historial muestre quién hizo cada parte.</li>
-        <li><strong>Varias ediciones sin duplicar datos.</strong> Las versiones Deluxe y Ultimate comparten la portada y la ficha del juego; solo cambian precio, contenido y formato.</li>
-        <li><strong>Pagos sin cobrar nada.</strong> Simulamos tarjeta, PayPal, Mercado Pago y OXXO Pay, y cada pedido muestra un aviso de que la tienda es escolar.</li>
-        <li><strong>Carga ligera.</strong> Convertimos las 21 portadas a WebP en versión vertical y cuadrada.</li>
-      </ul>
-
-      <h3>Capturas</h3>
-      <div class="galeria">
-        <img src="assets/img/proyectos/malafama-preventa.webp" width="1280" height="627" alt="Preventa de Grand Theft Auto VI con contador y el Top 10 de juegos" loading="lazy" decoding="async">
-        <img src="assets/img/proyectos/malafama-ficha.webp" width="1280" height="625" alt="Ficha de un juego con selección de versión y formato" loading="lazy" decoding="async">
-        <img src="assets/img/proyectos/malafama-carrito.webp" width="1280" height="625" alt="Carrito de compras con resumen y puntos que gana el cliente" loading="lazy" decoding="async">
-        <img src="assets/img/proyectos/malafama-github.webp" width="1280" height="625" alt="Repositorio de Mala Fama Games en GitHub con sus carpetas y commits" loading="lazy" decoding="async">
+    <!-- ===== HERO ===== -->
+    <section class="das-hero" aria-labelledby="das-hero-titulo">
+      <div class="das-hero__texto">
+        <p class="das-badge">Ingeniería en Informática · 7.º semestre · ITESI</p>
+        <h1 class="das-hero__titulo" id="das-hero-titulo">
+          <span>David Alejandro</span>
+          <span class="das-grad">Sánchez Vital</span>
+        </h1>
+        <p class="das-hero__rol">Desarrollador web y móvil en formación</p>
+        <p class="das-hero__valor">Construyo sistemas completos con PHP, JavaScript, MySQL y C#: desde la base de datos hasta publicarlos con HTTPS en mi propio dominio.</p>
+        <div class="das-hero__acciones">
+          <a class="das-btn das-btn--neon" href="docs/cv-david-sanchez-vital.pdf" download>
+            <svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#descarga"></use></svg>
+            Descargar CV en PDF
+          </a>
+          <a class="das-btn das-btn--outline" href="https://github.com/alejandrosanch3z010-ui" target="_blank" rel="noopener">
+            <img class="das-ico das-ico--inv" src="assets/icons/github.svg" alt="" width="18" height="18">
+            Ver mi GitHub
+          </a>
+          <a class="das-link-arrow" href="#das-contacto">Contacto</a>
+        </div>
       </div>
 
-      <div class="proyecto-enlaces">
-        <a href="https://github.com/alejandrosanch3z010-ui/malafama-games" target="_blank" rel="noopener">Ver el repositorio</a>
+      <!-- Esquema de ecosistema -->
+      <div class="das-eco-wrap">
+        <div class="das-eco" aria-label="Mis cuatro áreas de trabajo">
+          <div class="das-eco__panel" aria-hidden="true">
+            <span class="das-eco__orbit das-eco__orbit--1"></span>
+            <span class="das-eco__orbit das-eco__orbit--2"></span>
+            <span class="das-eco__corner das-eco__corner--tl"></span>
+            <span class="das-eco__corner das-eco__corner--tr"></span>
+            <span class="das-eco__corner das-eco__corner--bl"></span>
+            <span class="das-eco__corner das-eco__corner--br"></span>
+          </div>
+
+          <svg class="das-eco__lines" viewBox="0 0 100 105" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="das-gl-web" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#29d6ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient>
+              <linearGradient id="das-gl-movil" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3ea5"/><stop offset="1" stop-color="#9b7bff"/></linearGradient>
+              <linearGradient id="das-gl-datos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3dd6a0"/><stop offset="1" stop-color="#29d6ff"/></linearGradient>
+              <linearGradient id="das-gl-equipo" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff3ea5"/></linearGradient>
+            </defs>
+            <g class="das-line das-line--web">
+              <path class="das-line__base" pathLength="100" d="M50 46 C50 28 38 14.3 26 14.3" stroke="url(#das-gl-web)"/>
+              <path class="das-line__flow" pathLength="100" d="M50 46 C50 28 38 14.3 26 14.3"/>
+            </g>
+            <g class="das-line das-line--movil">
+              <path class="das-line__base" pathLength="100" d="M50 46 C50 28 62 14.3 74 14.3" stroke="url(#das-gl-movil)"/>
+              <path class="das-line__flow" pathLength="100" d="M50 46 C50 28 62 14.3 74 14.3"/>
+            </g>
+            <g class="das-line das-line--datos">
+              <path class="das-line__base" pathLength="100" d="M50 46 C42 52 28 54 20 66" stroke="url(#das-gl-datos)"/>
+              <path class="das-line__flow" pathLength="100" d="M50 46 C42 52 28 54 20 66"/>
+            </g>
+            <g class="das-line das-line--equipo">
+              <path class="das-line__base" pathLength="100" d="M50 46 C58 52 72 54 80 66" stroke="url(#das-gl-equipo)"/>
+              <path class="das-line__flow" pathLength="100" d="M50 46 C58 52 72 54 80 66"/>
+            </g>
+          </svg>
+
+          <div class="das-eco__core">
+            <span class="das-eco__ring" aria-hidden="true"></span>
+            <span class="das-eco__initials">DS</span>
+          </div>
+
+          <ul class="das-eco__areas">
+            <li class="das-area das-area--web">
+              <a href="#das-proyectos" class="das-area__link">
+                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#web"></use></svg></span>
+                <span class="das-area__title">Desarrollo web</span>
+                <span class="das-area__desc">Sistemas completos con backend. PHP, JavaScript, HTML y CSS.</span>
+                <span class="das-area__tags"><span>API REST</span><span>Sesiones y roles</span></span>
+              </a>
+            </li>
+            <li class="das-area das-area--movil">
+              <a href="#das-proyecto-app" class="das-area__link">
+                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#movil"></use></svg></span>
+                <span class="das-area__title">Apps móviles</span>
+                <span class="das-area__desc">Apps Android conectadas a una API. C# y .NET MAUI.</span>
+                <span class="das-area__tags"><span>Android</span><span>Flask</span></span>
+              </a>
+            </li>
+            <li class="das-area das-area--datos">
+              <a href="#das-hab-datos" class="das-area__link">
+                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#datos"></use></svg></span>
+                <span class="das-area__title">Bases de datos</span>
+                <span class="das-area__desc">Modelado y consultas seguras. MySQL, MariaDB y SQL Server.</span>
+                <span class="das-area__tags"><span>ER y 3FN</span><span>Transacciones</span></span>
+              </a>
+            </li>
+            <li class="das-area das-area--equipo">
+              <a href="#das-hab-herramientas" class="das-area__link">
+                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#despliegue"></use></svg></span>
+                <span class="das-area__title">Equipo y despliegue</span>
+                <span class="das-area__desc">Control de versiones y publicación. Git, GitHub y Hostinger.</span>
+                <span class="das-area__tags"><span>HTTPS</span><span>Dominio propio</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROYECTOS ===== -->
+    <section class="das-section" id="das-proyectos" aria-labelledby="das-proyectos-titulo">
+      <h2 class="das-section__title das-reveal" id="das-proyectos-titulo">Proyectos</h2>
+      <p class="das-section__intro das-reveal">Sistemas, sitios, un juego en red y una app móvil hechos durante la carrera. Casi todos en equipo; en cada uno indico qué parte hice yo.</p>
+
+      <div class="das-filters das-reveal" role="group" aria-label="Filtrar proyectos por tipo">
+        <button type="button" class="das-filter" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="das-filter" data-filtro="sistema" aria-pressed="false">Sistemas web</button>
+        <button type="button" class="das-filter" data-filtro="sitio" aria-pressed="false">Sitios web</button>
+        <button type="button" class="das-filter" data-filtro="juego" aria-pressed="false">Juego web</button>
+        <button type="button" class="das-filter" data-filtro="movil" aria-pressed="false">App móvil</button>
+      </div>
+      <p class="das-sr" aria-live="polite" id="das-conteo">Mostrando 7 proyectos.</p>
+
+      <div class="das-grid">
+
+        <article class="das-card das-reveal" data-tipo="sistema">
+          <div class="das-frame">
+            <div class="das-frame__bar">games.malafamacrew.com</div>
+            <img src="assets/img/malafama-inicio.webp" alt="Página de inicio de Mala Fama Games con juegos de PS5 destacados" width="800" height="450" loading="lazy">
+          </div>
+          <div class="das-card__body">
+            <span class="das-type das-type--sistema">Sistema web · equipo de 4</span>
+            <h3 class="das-card__title">Mala Fama Games</h3>
+            <p><strong>Problema:</strong> las tiendas pequeñas de videojuegos venden por redes sociales sin existencias confiables, sin folio ni historial de cambios.</p>
+            <p><strong>Mi parte:</strong> coordiné al equipo, diseñé la base de datos de 15 tablas, integré la API REST, elaboré las pruebas y lo publiqué en Hostinger.</p>
+            <ul class="das-tags" aria-label="Tecnologías">
+              <li><img src="assets/icons/php.svg" alt="" width="16" height="16">PHP</li>
+              <li><img src="assets/icons/mysql.svg" alt="" width="16" height="16">MySQL</li>
+              <li><img src="assets/icons/javascript.svg" alt="" width="16" height="16">JavaScript</li>
+              <li><img src="assets/icons/git.svg" alt="" width="16" height="16">Git</li>
+            </ul>
+            <div class="das-card__links">
+              <a href="https://github.com/alejandrosanch3z010-ui/malafama-games" target="_blank" rel="noopener"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#codigo"></use></svg>Repositorio</a>
+              <a href="https://games.malafamacrew.com" target="_blank" rel="noopener"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#externo"></use></svg>Demo</a>
+              <button type="button" class="das-btn das-btn--outline das-btn--sm" data-dialogo="das-dlg-malafama"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#detalle"></use></svg>Ver detalle</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="das-card das-reveal" data-tipo="sistema">
+          <div class="das-frame">
+            <div class="das-frame__bar">minimalcodetest.com</div>
+            <img src="assets/img/peoplelink-dashboard.webp" alt="Dashboard de PeopleLink con totales de empleados, usuarios y asistencias" width="800" height="450" loading="lazy">
+          </div>
+          <div class="das-card__body">
+            <span class="das-type das-type--sistema">Sistema web · equipo de 6</span>
+            <h3 class="das-card__title">PeopleLink</h3>
+            <p><strong>Problema:</strong> administrar empleados, nóminas, horarios y permisos de una empresa con distintos roles.</p>
+            <p><strong>Mi parte:</strong> diseño de la interfaz y de la base de datos, más los respaldos y la bitácora de acciones con IP que permitieron recuperar el sistema tras un ataque.</p>
+            <ul class="das-tags" aria-label="Tecnologías">
+              <li><img src="assets/icons/php.svg" alt="" width="16" height="16">PHP</li>
+              <li><img src="assets/icons/mysql.svg" alt="" width="16" height="16">MySQL</li>
+              <li><img src="assets/icons/bootstrap.svg" alt="" width="16" height="16">Bootstrap</li>
+            </ul>
+            <div class="das-card__links">
+              <span class="das-note">Sin repositorio público</span>
+              <a href="https://minimalcodetest.com/deisi/empleados1/empleados1/login.php" target="_blank" rel="noopener"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#externo"></use></svg>Demo</a>
+              <button type="button" class="das-btn das-btn--outline das-btn--sm" data-dialogo="das-dlg-peoplelink"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#detalle"></use></svg>Ver detalle</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="das-card das-reveal" data-tipo="movil" id="das-proyecto-app">
+          <div class="das-frame">
+            <div class="das-frame__bar">MiPrimeraApp · Android</div>
+            <img src="assets/img/miprimeraapp-login.webp" alt="Pantalla de inicio de sesión de MiPrimeraApp en un celular Android" width="800" height="450" loading="lazy">
+          </div>
+          <div class="das-card__body">
+            <span class="das-type das-type--movil">App móvil · individual</span>
+            <h3 class="das-card__title">MiPrimeraApp: agenda</h3>
+            <p><strong>Problema:</strong> registrar y administrar contactos desde el celular con acceso controlado.</p>
+            <p><strong>Mi parte:</strong> desarrollé la app: inicio de sesión, validaciones, registro con foto, búsqueda, edición y eliminación de contactos, y bloqueo de la app desde la base de datos.</p>
+            <ul class="das-tags" aria-label="Tecnologías">
+              <li><img src="assets/icons/csharp.svg" alt="" width="16" height="16">C#</li>
+              <li><img src="assets/icons/dot-net.svg" alt="" width="16" height="16">.NET MAUI</li>
+              <li><img src="assets/icons/flask.svg" alt="" width="16" height="16" class="das-ico--inv">Flask</li>
+              <li><img src="assets/icons/mariadb.svg" alt="" width="16" height="16">MariaDB</li>
+            </ul>
+            <div class="das-card__links">
+              <span class="das-note">Demo: solo en local (Android)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="das-card das-reveal" data-tipo="juego">
+          <div class="das-frame">
+            <div class="das-frame__bar">tanks.malafamacrew.com</div>
+            <img src="assets/img/tanks-partida.webp" alt="Partida de TANKS! con el mensaje de ganador de la ronda y el panel de jugadores" width="800" height="450" loading="lazy">
+          </div>
+          <div class="das-card__body">
+            <span class="das-type das-type--juego">Juego web · equipo de 4</span>
+            <h3 class="das-card__title">TANKS! multijugador</h3>
+            <p><strong>Problema:</strong> el prototipo de tanques solo funcionaba en un navegador y el reto pedía jugar en red con salas.</p>
+            <p><strong>Mi parte:</strong> integré el multijugador en red (salas, anfitrión que simula la partida y conexión de respaldo) y lo publiqué en mi subdominio.</p>
+            <ul class="das-tags" aria-label="Tecnologías">
+              <li><img src="assets/icons/javascript.svg" alt="" width="16" height="16">JavaScript</li>
+              <li><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#red"></use></svg>WebRTC</li>
+              <li><img src="assets/icons/cloudflare.svg" alt="" width="16" height="16">Cloudflare</li>
+            </ul>
+            <div class="das-card__links">
+              <span class="das-note">Sin repositorio público</span>
+              <a href="https://tanks.malafamacrew.com" target="_blank" rel="noopener"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#externo"></use></svg>Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="das-card das-reveal" data-tipo="sitio">
+          <div class="das-frame">
+            <div class="das-frame__bar">codex616.malafamacrew.com</div>
+            <img src="assets/img/codex616-inicio.webp" alt="Portada de Códex 616 con la tarjeta de Spider-Man" width="800" height="450" loading="lazy">
+          </div>
+          <div class="das-card__body">
+            <span class="das-type das-type--sitio">Sitio web · equipo de 4</span>
+            <h3 class="das-card__title">Códex 616</h3>
+            <p><strong>Problema:</strong> consultar personajes de Marvel de forma visual e interactiva.</p>
+            <p><strong>Mi parte:</strong> diseñé las tarjetas 2D por capas, integré los modelos 3D de las fichas y publiqué el sitio en mi subdominio.</p>
+            <ul class="das-tags" aria-label="Tecnologías">
+              <li><img src="assets/icons/javascript.svg" alt="" width="16" height="16">JavaScript</li>
+              <li><img src="assets/icons/threejs.svg" alt="" width="16" height="16" class="das-ico--inv">Three.js</li>
+              <li><img src="assets/icons/css3.svg" alt="" width="16" height="16">CSS</li>
+            </ul>
+            <div class="das-card__links">
+              <span class="das-note">Sin repositorio público</span>
+              <a href="https://codex616.malafamacrew.com" target="_blank" rel="noopener"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#externo"></use></svg>Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="das-card das-reveal" data-tipo="sitio">
+          <div class="das-frame">
+            <div class="das-frame__bar">Hotel Nébula</div>
+            <img src="assets/img/hotel-nebula-inicio.webp" alt="Página de inicio de Hotel Nébula con la fachada del hotel de noche" width="800" height="450" loading="lazy">
+          </div>
+          <div class="das-card__body">
+            <span class="das-type das-type--sitio">Sitio web · equipo de 4</span>
+            <h3 class="das-card__title">Hotel Nébula</h3>
+            <p><strong>Problema:</strong> presentar un hotel boutique y recibir solicitudes de reservación en línea.</p>
+            <p><strong>Mi parte:</strong> desarrollé las 4 páginas en PHP con encabezado y pie compartidos, el formulario de reservación y la identidad visual.</p>
+            <ul class="das-tags" aria-label="Tecnologías">
+              <li><img src="assets/icons/php.svg" alt="" width="16" height="16">PHP</li>
+              <li><img src="assets/icons/html5.svg" alt="" width="16" height="16">HTML</li>
+              <li><img src="assets/icons/css3.svg" alt="" width="16" height="16">CSS</li>
+            </ul>
+            <div class="das-card__links">
+              <span class="das-note">Demo: solo en local</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="das-card das-reveal" data-tipo="sitio">
+          <div class="das-frame">
+            <div class="das-frame__bar">Galería de arte urbano</div>
+            <img src="assets/img/arte-urbano-portada.webp" alt="Portada de la galería de arte urbano con un búho en estilo esténcil sobre un muro" width="800" height="450" loading="lazy">
+          </div>
+          <div class="das-card__body">
+            <span class="das-type das-type--sitio">Sitio web · equipo de 4</span>
+            <h3 class="das-card__title">Galería de arte urbano</h3>
+            <p><strong>Problema:</strong> mostrar un movimiento artístico como un museo virtual con una interfaz coherente con su estilo.</p>
+            <p><strong>Mi parte:</strong> definí el contenido (5 exponentes y sus obras) y la dirección visual tipo esténcil, y desarrollé la página en PHP.</p>
+            <ul class="das-tags" aria-label="Tecnologías">
+              <li><img src="assets/icons/php.svg" alt="" width="16" height="16">PHP</li>
+              <li><img src="assets/icons/css3.svg" alt="" width="16" height="16">CSS</li>
+              <li><img src="assets/icons/javascript.svg" alt="" width="16" height="16">JavaScript</li>
+            </ul>
+            <div class="das-card__links">
+              <span class="das-note">Demo: solo en local</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== HABILIDADES ===== -->
+    <section class="das-section" id="das-habilidades" aria-labelledby="das-habilidades-titulo">
+      <h2 class="das-section__title das-reveal" id="das-habilidades-titulo">Habilidades</h2>
+      <p class="das-section__intro das-reveal">Herramientas que he usado en proyectos reales. Las de borde punteado son las que sigo aprendiendo.</p>
+
+      <div class="das-skills">
+        <div class="das-skill-group das-reveal">
+          <h3>Lenguajes</h3>
+          <ul class="das-tiles">
+            <li class="das-tile"><img src="assets/icons/php.svg" alt="" width="28" height="28">PHP</li>
+            <li class="das-tile"><img src="assets/icons/javascript.svg" alt="" width="28" height="28">JavaScript</li>
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#datos"></use></svg>SQL</li>
+            <li class="das-tile das-tile--learn"><img src="assets/icons/csharp.svg" alt="" width="28" height="28">C#<span class="das-learn">aprendiendo</span></li>
+            <li class="das-tile das-tile--learn"><img src="assets/icons/python.svg" alt="" width="28" height="28">Python<span class="das-learn">aprendiendo</span></li>
+          </ul>
+        </div>
+        <div class="das-skill-group das-reveal">
+          <h3>Web y móvil</h3>
+          <ul class="das-tiles">
+            <li class="das-tile"><img src="assets/icons/html5.svg" alt="" width="28" height="28">HTML5</li>
+            <li class="das-tile"><img src="assets/icons/css3.svg" alt="" width="28" height="28">CSS3</li>
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#api"></use></svg>APIs REST</li>
+            <li class="das-tile"><img src="assets/icons/bootstrap.svg" alt="" width="28" height="28">Bootstrap</li>
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#grafica"></use></svg>Chart.js</li>
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#animacion"></use></svg>GSAP</li>
+            <li class="das-tile das-tile--learn"><img src="assets/icons/dot-net.svg" alt="" width="28" height="28">.NET MAUI<span class="das-learn">aprendiendo</span></li>
+            <li class="das-tile das-tile--learn"><img src="assets/icons/threejs.svg" alt="" width="28" height="28" class="das-ico--inv">Three.js<span class="das-learn">aprendiendo</span></li>
+          </ul>
+        </div>
+        <div class="das-skill-group das-reveal" id="das-hab-datos">
+          <h3>Bases de datos</h3>
+          <ul class="das-tiles">
+            <li class="das-tile"><img src="assets/icons/mysql.svg" alt="" width="28" height="28">MySQL</li>
+            <li class="das-tile"><img src="assets/icons/mariadb.svg" alt="" width="28" height="28">MariaDB</li>
+            <li class="das-tile"><img src="assets/icons/microsoftsqlserver.svg" alt="" width="28" height="28">SQL Server</li>
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#datos"></use></svg>Modelo ER y 3FN</li>
+          </ul>
+        </div>
+        <div class="das-skill-group das-reveal" id="das-hab-herramientas">
+          <h3>Herramientas y despliegue</h3>
+          <ul class="das-tiles">
+            <li class="das-tile"><img src="assets/icons/git.svg" alt="" width="28" height="28">Git</li>
+            <li class="das-tile"><img src="assets/icons/github.svg" alt="" width="28" height="28" class="das-ico--inv">GitHub</li>
+            <li class="das-tile"><img src="assets/icons/vscode.svg" alt="" width="28" height="28">VS Code</li>
+            <li class="das-tile"><img src="assets/icons/visualstudio.svg" alt="" width="28" height="28">Visual Studio</li>
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#servidor"></use></svg>XAMPP</li>
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#servidor"></use></svg>Hostinger</li>
+            <li class="das-tile"><img src="assets/icons/canva.svg" alt="" width="28" height="28">Canva</li>
+          </ul>
+        </div>
+        <div class="das-skill-group das-reveal">
+          <h3>Idiomas</h3>
+          <ul class="das-tiles">
+            <li class="das-tile"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#idioma"></use></svg>Español<span class="das-nivel">nativo</span></li>
+            <li class="das-tile das-tile--learn"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#idioma"></use></svg>Inglés<span class="das-learn">aprendiendo</span></li>
+          </ul>
+          <p class="das-skill-note">Inglés 5 en el ITESI: buena comprensión, escritura en desarrollo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRAYECTORIA ===== -->
+    <section class="das-section" id="das-trayectoria" aria-labelledby="das-trayectoria-titulo">
+      <h2 class="das-section__title das-reveal" id="das-trayectoria-titulo">Trayectoria</h2>
+      <div class="das-about das-panel das-reveal">
+        <h3>Perfil profesional</h3>
+        <p>Estudiante de 7.º semestre de Ingeniería en Informática enfocado en desarrollo web y móvil. He construido sistemas completos con PHP, MySQL, JavaScript y C# (.NET MAUI), desde el diseño de la base de datos hasta la publicación en mi propio dominio con HTTPS, y coordiné a un equipo de 4 integrantes con Git y GitHub.</p>
+        <ul class="das-facts">
+          <li><span class="das-facts__num">90.5</span>promedio general</li>
+          <li><span class="das-facts__num">2017</span>trabajando desde</li>
+          <li><span class="das-facts__num">ago. 2027</span>inicio de residencias</li>
+          <li><span class="das-facts__num">dic. 2027</span>egreso estimado</li>
+        </ul>
+      </div>
+      <p class="das-section__intro das-reveal">Formación, actividades y trabajo, en orden cronológico.</p>
+
+      <ol class="das-timeline">
+        <li class="das-reveal"><span class="das-timeline__fecha">2017 – 2025</span><h3>Hiperformas · operario de línea</h3><p>En temporadas vacacionales armé despensas para programas de gobierno en una línea que producía de 3,000 a 5,000 por día; pasé de colocar producto a reabastecer la línea y cerrar las despensas.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2018</span><h3>Feria de ciencias · Secundaria Técnica No. 5</h3><p>Staff y encargado de experimentos.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2019 – 2023</span><h3>Bachillerato · CECyTE No. 1 Irapuato</h3><p>Bachillerato general.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2023</span><h3>Servicio Militar Nacional</h3><p>Cumplido.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2023</span><h3>Ingeniería en Informática · ITESI</h3><p>Ingreso a la carrera. Promedio general actual: 90.5. Staff de la Semana Tecnológica: registro de asistencia, logística y atención a ponentes.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2025</span><h3>App móvil para agricultores · Taller de Emprendedores</h3><p>Diseñé la interfaz del prototipo en un equipo de 6; la presentamos ante 5 docentes que mostraron interés en adquirirla.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2026</span><h3>Servicio social · Tutorías ITESI</h3><p>Administro la página web del área, hago publicaciones, participo en los videos para Facebook y diseñé la playera del uniforme del programa.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2026</span><h3>Restaurante El Cata · garrotero</h3><p>Tres meses de atención a comensales y apoyo a meseros.</p></li>
+        <li class="das-reveal"><span class="das-timeline__fecha">2026</span><h3>PeopleLink y Mala Fama Games</h3><p>PeopleLink fue reconocido como el sistema más seguro de la clase; coordiné y publiqué Mala Fama Games con HTTPS.</p></li>
+        <li class="das-reveal das-timeline__futuro"><span class="das-timeline__fecha">ago. – dic. 2027</span><h3>Residencias profesionales y egreso</h3><p>Residencias de agosto a diciembre de 2027; egreso estimado en diciembre de 2027.</p></li>
+      </ol>
+
+      <div class="das-panel das-certs das-reveal">
+        <h3>Certificaciones y concursos</h3>
+        <p>Todavía no tengo certificaciones ni he participado en concursos. Planeo tomar cursos con constancia en las vacaciones de invierno de 2026 y los agregaré aquí.</p>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="das-section" id="das-contacto" aria-labelledby="das-contacto-titulo">
+      <h2 class="das-section__title das-reveal" id="das-contacto-titulo">Contacto</h2>
+      <div class="das-contact">
+        <div class="das-contact__info das-reveal">
+          <p>Busco un puesto de desarrollador junior web o móvil, o residencias profesionales de agosto a diciembre de 2027. Presencial o remoto.</p>
+          <ul class="das-contact__links">
+            <li><a href="mailto:alejandrosanch3z010@gmail.com"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#correo"></use></svg>alejandrosanch3z010@gmail.com</a></li>
+            <li><a href="https://github.com/alejandrosanch3z010-ui" target="_blank" rel="noopener"><img class="das-ico--inv" src="assets/icons/github.svg" alt="" width="18" height="18">github.com/alejandrosanch3z010-ui</a></li>
+            <li><a href="docs/cv-david-sanchez-vital.pdf" download><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#descarga"></use></svg>CV en PDF</a></li>
+          </ul>
+        </div>
+
+        <form class="das-form das-panel das-reveal" novalidate>
+          <div class="das-field">
+            <label for="das-nombre">Nombre</label>
+            <input id="das-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="das-nombre-error">
+            <p class="das-error" id="das-nombre-error" role="alert"></p>
+          </div>
+          <div class="das-field">
+            <label for="das-correo">Correo</label>
+            <input id="das-correo" name="correo" type="email" autocomplete="email" required aria-describedby="das-correo-error">
+            <p class="das-error" id="das-correo-error" role="alert"></p>
+          </div>
+          <div class="das-field">
+            <label for="das-mensaje">Mensaje</label>
+            <textarea id="das-mensaje" name="mensaje" rows="5" required minlength="20" aria-describedby="das-mensaje-error das-mensaje-ayuda"></textarea>
+            <p class="das-hint" id="das-mensaje-ayuda">Mínimo 20 caracteres.</p>
+            <p class="das-error" id="das-mensaje-error" role="alert"></p>
+          </div>
+          <button class="das-btn das-btn--neon" type="submit">
+            <svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#correo"></use></svg>
+            Enviar mensaje
+          </button>
+          <p class="das-hint">Se abrirá tu aplicación de correo con el mensaje listo.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="das-footer">
+    <p>© 2026 David Alejandro Sánchez Vital · Irapuato, Guanajuato</p>
+    <p>Íconos de tecnologías: <a href="https://devicon.dev" target="_blank" rel="noopener">Devicon</a> (licencia MIT).</p>
+  </footer>
+
+  <!-- ===== Vistas detalladas ===== -->
+  <dialog class="das-dialog" id="das-dlg-malafama" aria-labelledby="das-dlg-malafama-titulo" closedby="any">
+    <div class="das-dialog__head">
+      <h2 id="das-dlg-malafama-titulo">Mala Fama Games</h2>
+      <button type="button" class="das-dialog__close" data-cerrar aria-label="Cerrar"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#cerrar"></use></svg></button>
+    </div>
+    <div class="das-dialog__body">
+      <p>Punto de venta en línea de juegos de PS5 en formato físico y digital, con panel para administrador y empleado. Proyecto final de Desarrollo de Aplicaciones Web, en equipo de 4.</p>
+      <ul class="das-stats">
+        <li><span class="das-stat" data-count="49">49</span>endpoints en la API REST</li>
+        <li><span class="das-stat" data-count="15">15</span>tablas en 3FN</li>
+        <li><span class="das-stat" data-count="46">46</span>pruebas aprobadas</li>
+        <li><span class="das-stat" data-count="40">40</span>commits de 4 integrantes</li>
+      </ul>
+      <h3>Arquitectura</h3>
+      <img src="assets/img/arquitectura-malafama.svg" alt="Diagrama: navegador, API REST con 49 endpoints, capa de negocio con 13 reglas y 3 roles, y base de datos MariaDB con 15 tablas; la venta se ejecuta en una transacción" width="640" height="300" loading="lazy">
+      <h3>Retos técnicos</h3>
+      <ul class="das-list">
+        <li><strong>Vender sin existencias:</strong> la venta bloquea las filas de inventario con <code>SELECT … FOR UPDATE</code> y se ejecuta en una sola transacción; si algo falla, no queda nada a medias.</li>
+        <li><strong>Permisos reales:</strong> 3 roles con permisos revisados en el servidor en cada endpoint, no solo ocultando menús.</li>
+        <li><strong>Trabajo en equipo:</strong> se cambió el envío de archivos por USB por un flujo con Git y GitHub con commits de cada integrante.</li>
+        <li><strong>Publicación:</strong> base de datos adaptada al hosting, redirección a HTTPS y cookie de sesión segura.</li>
+      </ul>
+      <div class="das-dialog__shots">
+        <img src="assets/img/malafama-dashboard.webp" alt="Dashboard con ventas del mes, alerta de existencias bajas y gráfica de 30 días" width="960" height="540" loading="lazy">
+        <img src="assets/img/malafama-ficha.webp" alt="Ficha de juego con versiones físicas y digitales y precio de oferta" width="960" height="540" loading="lazy">
       </div>
     </div>
   </dialog>
 
-  <!-- Caso completo: PeopleLink -->
-  <dialog id="caso-peoplelink" class="caso" closedby="any" aria-labelledby="caso-peoplelink-titulo">
-    <div class="caso-contenido" style="--tono:#1F4FA8; --tono-claro:#E1EBFF">
-      <button class="caso-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
-      <h2 id="caso-peoplelink-titulo">PeopleLink</h2>
-      <p class="caso-resumen">Sistema de gestión de empleados que, además de funcionar, tenía que sobrevivir a una evaluación final en la que otros equipos intentaban entrar y dañarlo.</p>
-
-      <ul class="metricas">
-        <li><strong>101</strong> empleados registrados en la demo</li>
-        <li><strong>3</strong> roles con permisos distintos</li>
-        <li><strong>IP</strong> registrada en cada acción de la bitácora</li>
-        <li><strong>1.º</strong> lugar en seguridad de la clase</li>
+  <dialog class="das-dialog" id="das-dlg-peoplelink" aria-labelledby="das-dlg-peoplelink-titulo" closedby="any">
+    <div class="das-dialog__head">
+      <h2 id="das-dlg-peoplelink-titulo">PeopleLink</h2>
+      <button type="button" class="das-dialog__close" data-cerrar aria-label="Cerrar"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#cerrar"></use></svg></button>
+    </div>
+    <div class="das-dialog__body">
+      <p>Sistema de gestión de empleados con perfiles, nóminas, horarios y permisos por rol, hecho en un equipo de 6. Me encargué del diseño y de la base de datos.</p>
+      <ul class="das-stats">
+        <li><span class="das-stat" data-count="100">100</span>empleados de prueba</li>
+        <li><span class="das-stat">8–10</span>personas en el equipo atacante</li>
+        <li><span class="das-stat" data-count="5" data-prefijo="&lt;">&lt;5</span>minutos para recuperarlo</li>
       </ul>
-
-      <h3>Arquitectura</h3>
-      <figure class="arquitectura">
-        <svg viewBox="0 0 640 210" role="img" aria-labelledby="arq-pl-t">
-          <title id="arq-pl-t">Cada petición pasa por la sesión y los permisos antes de llegar a los módulos; los módulos usan PDO con MySQL y registran cada acción en la bitácora</title>
-          <g class="nodo"><rect x="10" y="80" width="130" height="50" rx="8"/><text x="75" y="110">Navegador</text></g>
-          <g class="nodo"><rect x="190" y="80" width="150" height="50" rx="8"/><text x="265" y="110">Sesión y roles</text></g>
-          <g class="nodo"><rect x="390" y="20" width="240" height="50" rx="8"/><text x="510" y="50">Módulos + PDO → MySQL</text></g>
-          <g class="nodo"><rect x="390" y="140" width="240" height="50" rx="8"/><text x="510" y="170">Bitácora con IP y respaldos</text></g>
-          <path class="flecha" d="M140 105 L185 105 M340 100 L385 50 M340 110 L385 165"/>
-        </svg>
-        <figcaption>Ninguna página se muestra sin una sesión válida y el rol correcto. Todas las consultas son parametrizadas y cada acción queda registrada con usuario, fecha e IP.</figcaption>
-      </figure>
-
-      <h3>Retos que resolví</h3>
-      <ul class="lista">
-        <li><strong>Un ataque real durante la evaluación.</strong> Otro equipo logró entrar. Con la bitácora identifiqué su IP y cuenta, les quité el acceso y restauré el respaldo.</li>
-        <li><strong>Control total sin tocar la base de datos.</strong> Agregué un Panel Superadmin para cerrar sesiones activas y revisar la auditoría.</li>
-        <li><strong>Registro de asistencias que fallaba.</strong> Depuré el flujo hasta que las asistencias se guardaran y se reflejaran en la gráfica del día.</li>
+      <h3>El reto: un ataque en la evaluación final</h3>
+      <ul class="das-list">
+        <li><strong>Situación:</strong> otro equipo de 8 a 10 personas borró todos los empleados y cambió nombres por groserías.</li>
+        <li><strong>Acción:</strong> restauré la base con el respaldo y usé la bitácora de acciones con IP para identificar los cambios y quitarles el acceso.</li>
+        <li><strong>Resultado:</strong> el sistema volvió a funcionar en menos de 5 minutos y fue reconocido como el más seguro de la clase.</li>
       </ul>
-
-      <h3>Capturas</h3>
-      <div class="galeria">
-        <img src="assets/img/proyectos/peoplelink-login.webp" width="1280" height="625" alt="Inicio de sesión de PeopleLink" loading="lazy" decoding="async">
-        <img src="assets/img/proyectos/peoplelink-empleados.webp" width="1280" height="625" alt="Lista de empleados con búsqueda, paginación y exportación a Excel" loading="lazy" decoding="async">
-      </div>
-
-      <div class="proyecto-enlaces">
-        <a href="https://minimalcodetest.com/deisi/empleados1/empleados1/login.php" target="_blank" rel="noopener">Abrir la demo</a>
-        <a href="https://github.com/alejandrosanch3z010-ui/peoplelink" target="_blank" rel="noopener">Ver el repositorio</a>
+      <div class="das-dialog__shots das-dialog__shots--one">
+        <img src="assets/img/peoplelink-empleados.webp" alt="Lista de empleados registrados en PeopleLink" width="960" height="540" loading="lazy">
       </div>
     </div>
   </dialog>
 
-  <script src="js/main.js" defer></script>
+</div>
+<script src="js/main.js"></script>
 </body>
 </html>
