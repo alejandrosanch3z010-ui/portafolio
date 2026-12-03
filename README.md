@@ -10,13 +10,13 @@ Portafolio web individual: carta de presentación técnica con mis proyectos, ha
 
 | Escritorio | Celular |
 |---|---|
-| ![Hero en escritorio con el esquema de mis cuatro áreas](docs/capturas/escritorio.webp) | ![Hero en celular con el esquema reorganizado](docs/capturas/movil.webp) |
+| ![Hero en escritorio con el ecosistema 3D](docs/capturas/escritorio.webp) | ![Hero en celular con el ecosistema 3D](docs/capturas/movil.webp) |
 
 ![Vista detallada de Mala Fama Games con métricas y arquitectura](docs/capturas/detalle-proyecto.webp)
 
 ## Secciones
 
-1. **Hero:** carrera, nombre, especialización, propuesta de valor, botones (CV en PDF, GitHub y contacto) y un esquema de ecosistema con mis cuatro áreas: desarrollo web, apps móviles, bases de datos, y equipo y despliegue.
+1. **Hero:** carrera, nombre, especialización, propuesta de valor, botones (CV en PDF, GitHub y contacto) y un ecosistema 3D interactivo (Canvas y JavaScript puro, con proyección en perspectiva propia y sin librerías) con mis cuatro áreas: desarrollo web, apps móviles, bases de datos, y equipo y despliegue. Reacciona al cursor, acerca la estación al pasar encima, muestra un panel con el detalle al seleccionarla, funciona con toque y respeta `prefers-reduced-motion`.
 2. **Proyectos:** 7 proyectos con filtros por tipo, captura en marco de navegador, problema, mi parte, tecnologías y enlaces. Mala Fama Games y PeopleLink tienen vista detallada con arquitectura, retos y resultados.
 3. **Habilidades:** azulejos agrupados por área (lenguajes, web y móvil, bases de datos, herramientas e idiomas), sin barras de porcentaje; lo que sigo aprendiendo lleva borde punteado.
 4. **Trayectoria:** perfil profesional con datos clave, línea de tiempo con formación, servicio social, actividades y trabajo, más una nota honesta sobre certificaciones.

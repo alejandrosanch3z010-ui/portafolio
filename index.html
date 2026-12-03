@@ -76,82 +76,36 @@
         </div>
       </div>
 
-      <!-- Esquema de ecosistema -->
-      <div class="das-eco-wrap">
-        <div class="das-eco" aria-label="Mis cuatro áreas de trabajo">
-          <div class="das-eco__panel" aria-hidden="true">
-            <span class="das-eco__orbit das-eco__orbit--1"></span>
-            <span class="das-eco__orbit das-eco__orbit--2"></span>
-            <span class="das-eco__corner das-eco__corner--tl"></span>
-            <span class="das-eco__corner das-eco__corner--tr"></span>
-            <span class="das-eco__corner das-eco__corner--bl"></span>
-            <span class="das-eco__corner das-eco__corner--br"></span>
-          </div>
-
-          <svg class="das-eco__lines" viewBox="0 0 100 105" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="das-gl-web" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#29d6ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient>
-              <linearGradient id="das-gl-movil" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3ea5"/><stop offset="1" stop-color="#9b7bff"/></linearGradient>
-              <linearGradient id="das-gl-datos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3dd6a0"/><stop offset="1" stop-color="#29d6ff"/></linearGradient>
-              <linearGradient id="das-gl-equipo" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff3ea5"/></linearGradient>
-            </defs>
-            <g class="das-line das-line--web">
-              <path class="das-line__base" pathLength="100" d="M50 46 C50 28 38 14.3 26 14.3" stroke="url(#das-gl-web)"/>
-              <path class="das-line__flow" pathLength="100" d="M50 46 C50 28 38 14.3 26 14.3"/>
-            </g>
-            <g class="das-line das-line--movil">
-              <path class="das-line__base" pathLength="100" d="M50 46 C50 28 62 14.3 74 14.3" stroke="url(#das-gl-movil)"/>
-              <path class="das-line__flow" pathLength="100" d="M50 46 C50 28 62 14.3 74 14.3"/>
-            </g>
-            <g class="das-line das-line--datos">
-              <path class="das-line__base" pathLength="100" d="M50 46 C42 52 28 54 20 66" stroke="url(#das-gl-datos)"/>
-              <path class="das-line__flow" pathLength="100" d="M50 46 C42 52 28 54 20 66"/>
-            </g>
-            <g class="das-line das-line--equipo">
-              <path class="das-line__base" pathLength="100" d="M50 46 C58 52 72 54 80 66" stroke="url(#das-gl-equipo)"/>
-              <path class="das-line__flow" pathLength="100" d="M50 46 C58 52 72 54 80 66"/>
-            </g>
-          </svg>
-
-          <div class="das-eco__core">
-            <span class="das-eco__ring" aria-hidden="true"></span>
-            <span class="das-eco__initials">DS</span>
-          </div>
-
-          <ul class="das-eco__areas">
-            <li class="das-area das-area--web">
-              <a href="#das-proyectos" class="das-area__link">
-                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#web"></use></svg></span>
-                <span class="das-area__title">Desarrollo web</span>
-                <span class="das-area__desc">Sistemas completos con backend. PHP, JavaScript, HTML y CSS.</span>
-                <span class="das-area__tags"><span>API REST</span><span>Sesiones y roles</span></span>
-              </a>
-            </li>
-            <li class="das-area das-area--movil">
-              <a href="#das-proyecto-app" class="das-area__link">
-                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#movil"></use></svg></span>
-                <span class="das-area__title">Apps móviles</span>
-                <span class="das-area__desc">Apps Android conectadas a una API. C# y .NET MAUI.</span>
-                <span class="das-area__tags"><span>Android</span><span>Flask</span></span>
-              </a>
-            </li>
-            <li class="das-area das-area--datos">
-              <a href="#das-hab-datos" class="das-area__link">
-                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#datos"></use></svg></span>
-                <span class="das-area__title">Bases de datos</span>
-                <span class="das-area__desc">Modelado y consultas seguras. MySQL, MariaDB y SQL Server.</span>
-                <span class="das-area__tags"><span>ER y 3FN</span><span>Transacciones</span></span>
-              </a>
-            </li>
-            <li class="das-area das-area--equipo">
-              <a href="#das-hab-herramientas" class="das-area__link">
-                <span class="das-area__medal"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#despliegue"></use></svg></span>
-                <span class="das-area__title">Equipo y despliegue</span>
-                <span class="das-area__desc">Control de versiones y publicación. Git, GitHub y Hostinger.</span>
-                <span class="das-area__tags"><span>HTTPS</span><span>Dominio propio</span></span>
-              </a>
-            </li>
+      <!-- Ecosistema tecnológico 3D (Canvas 2D con proyección 3D propia, sin librerías) -->
+      <div class="das-holo-wrap">
+        <div class="das-holo" aria-label="Ecosistema de mis cuatro especialidades">
+          <canvas class="das-holo__canvas" aria-hidden="true"></canvas>
+          <ul class="das-holo__labels">
+            <li><button type="button" class="das-holo__label das-holo__label--web" data-area="web" aria-pressed="false" aria-controls="das-holo-panel">
+              <span class="das-holo__title">Desarrollo web</span>
+              <span class="das-holo__chips"><span>PHP</span><span>JavaScript</span><span>HTML</span><span>CSS</span></span>
+            </button></li>
+            <li><button type="button" class="das-holo__label das-holo__label--movil" data-area="movil" aria-pressed="false" aria-controls="das-holo-panel">
+              <span class="das-holo__title">Apps móviles</span>
+              <span class="das-holo__chips"><span>C#</span><span>.NET MAUI</span></span>
+            </button></li>
+            <li><button type="button" class="das-holo__label das-holo__label--datos" data-area="datos" aria-pressed="false" aria-controls="das-holo-panel">
+              <span class="das-holo__title">Bases de datos</span>
+              <span class="das-holo__chips"><span>MySQL</span><span>MariaDB</span><span>SQL Server</span></span>
+            </button></li>
+            <li><button type="button" class="das-holo__label das-holo__label--equipo" data-area="equipo" aria-pressed="false" aria-controls="das-holo-panel">
+              <span class="das-holo__title">Equipo y despliegue</span>
+              <span class="das-holo__chips"><span>Git</span><span>GitHub</span><span>Hostinger</span></span>
+            </button></li>
           </ul>
+          <p class="das-holo__hint" aria-hidden="true">Elige una especialidad</p>
+          <div class="das-holo__panel" id="das-holo-panel" role="region" aria-live="polite" aria-label="Detalle de la especialidad" hidden>
+            <button type="button" class="das-holo__close" aria-label="Cerrar detalle"><svg class="das-svg" aria-hidden="true"><use href="assets/icons/iconos.svg#cerrar"></use></svg></button>
+            <h3 class="das-holo__ptitle"></h3>
+            <p class="das-holo__pdesc"></p>
+            <ul class="das-holo__ptech" aria-label="Tecnologías"></ul>
+            <a class="das-holo__plink" href="#das-proyectos"></a>
+          </div>
         </div>
       </div>
     </section>

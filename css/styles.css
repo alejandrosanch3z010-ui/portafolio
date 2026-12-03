@@ -225,136 +225,113 @@ body { margin: 0; background: #04060d; }
   .das .das-hero { grid-template-columns: 1fr 1.05fr; min-height: 100vh; padding-top: 6rem; }
 }
 
-/* ---------- Esquema de ecosistema ---------- */
-/* El contenedor de consulta es el PADRE (.das-eco-wrap) del que se reorganiza (.das-eco) */
-.das .das-eco-wrap { container: das-eco / inline-size; width: 100%; max-width: 36rem; margin-inline: auto; }
-.das .das-eco {
-  --das-medal: 4rem;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 100 / 105;
-}
-.das .das-eco__panel {
-  position: absolute; inset: 0; border-radius: 22px;
+/* ---------- Ecosistema 3D del hero ---------- */
+/* El contenedor de consulta es el PADRE (.das-holo-wrap) del que se reorganiza (.das-holo) */
+.das .das-holo-wrap { container: das-holo / inline-size; width: 100%; max-width: 38rem; margin-inline: auto; }
+.das .das-holo {
+  position: relative; width: 100%; aspect-ratio: 100 / 104;
+  border-radius: 22px; overflow: hidden;
   background:
-    radial-gradient(circle at 50% 44%, rgba(155, 123, 255, 0.12), transparent 55%),
-    linear-gradient(rgba(41, 214, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 10%,
-    rgba(6, 10, 22, 0.55);
-  border: 1px solid rgba(41, 214, 255, 0.12);
+    radial-gradient(circle at 50% 42%, rgba(155, 123, 255, 0.14), transparent 58%),
+    radial-gradient(circle at 50% 110%, rgba(41, 214, 255, 0.08), transparent 60%),
+    rgba(5, 8, 20, 0.55);
+  border: 1px solid rgba(41, 214, 255, 0.14);
+  box-shadow: inset 0 0 60px rgba(4, 6, 13, 0.9), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
 }
-.das .das-eco__orbit {
-  position: absolute; left: 50%; top: 43.8%;
-  border-radius: 50%; border: 1px dashed rgba(41, 214, 255, 0.22);
-  transform: translate(-50%, -50%);
-  animation: das-girar 60s linear infinite;
+.das .das-holo::before, .das .das-holo::after {
+  content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; z-index: 2;
+  border: 2px solid rgba(41, 214, 255, 0.55);
 }
-.das .das-eco__orbit--1 { width: 46%; aspect-ratio: 1; }
-.das .das-eco__orbit--2 { width: 74%; aspect-ratio: 1; border-color: rgba(255, 62, 165, 0.16); border-style: dotted; animation-duration: 90s; animation-direction: reverse; }
-.das .das-eco__corner { position: absolute; width: 18px; height: 18px; border: 2px solid var(--das-cian); opacity: 0.6; }
-.das .das-eco__corner--tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
-.das .das-eco__corner--tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
-.das .das-eco__corner--bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
-.das .das-eco__corner--br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+.das .das-holo::before { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+.das .das-holo::after { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+.das .das-holo__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: default; touch-action: pan-y; }
+.das .das-holo--hover .das-holo__canvas { cursor: pointer; }
 
-.das .das-eco__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.das .das-line__base { fill: none; stroke-width: 0.4; opacity: 0.75; transition: stroke-width 0.3s, opacity 0.3s; filter: drop-shadow(0 0 0.6px rgba(41, 214, 255, 0.8)); }
-.das .das-line__flow { fill: none; stroke: #ffffff; stroke-width: 0.6; stroke-linecap: round; stroke-dasharray: 2 98; opacity: 0.85; animation: das-viaje 3.2s linear infinite; }
-.das .das-line--movil .das-line__flow { animation-delay: -0.8s; }
-.das .das-line--datos .das-line__flow { animation-delay: -1.6s; }
-.das .das-line--equipo .das-line__flow { animation-delay: -2.4s; }
-@keyframes das-viaje { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+/* Etiquetas holográficas que siguen a cada estación (las mueve js/main.js) */
+.das .das-holo__labels { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.das .das-holo__label {
+  --das-c: var(--das-cian);
+  position: absolute; left: 0; top: 0; pointer-events: auto;
+  display: grid; justify-items: center; gap: 0.25rem;
+  padding: 0.3rem 0.6rem 0.4rem; border-radius: 10px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--das-c) 28%, transparent);
+  background: rgba(6, 10, 24, 0.62);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--das-texto); font: 600 0.85rem/1.2 var(--das-titulos); letter-spacing: 0.02em;
+  translate: -50% 0; opacity: 0;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  will-change: transform, opacity;
+}
+.das .das-holo__label--movil { --das-c: var(--das-magenta); }
+.das .das-holo__label--datos { --das-c: var(--das-verde); }
+.das .das-holo__label--equipo { --das-c: #ffb142; }
+.das .das-holo__label:hover, .das .das-holo__label:focus-visible, .das .das-holo__label.das-holo__label--hover,
+.das .das-holo__label[aria-pressed="true"] {
+  border-color: var(--das-c);
+  background: color-mix(in srgb, var(--das-c) 14%, rgba(6, 10, 24, 0.8));
+  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--das-c) 70%, transparent);
+}
+.das .das-holo__label:hover .das-holo__title, .das .das-holo__label[aria-pressed="true"] .das-holo__title,
+.das .das-holo__label.das-holo__label--hover .das-holo__title { color: var(--das-c); }
+.das .das-holo__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem; max-width: 12rem; }
+.das .das-holo__chips span {
+  padding: 0 0.4rem; border-radius: 999px; font: 500 0.64rem/1.6 var(--das-cuerpo); letter-spacing: 0;
+  color: color-mix(in srgb, var(--das-c) 75%, white); border: 1px solid color-mix(in srgb, var(--das-c) 35%, transparent);
+}
+.das .das-holo__hint {
+  position: absolute; left: 50%; bottom: 0.9rem; translate: -50% 0; z-index: 2;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(163, 180, 214, 0.65);
+  pointer-events: none; transition: opacity 0.3s;
+}
+.das .das-holo--sel .das-holo__hint { opacity: 0; }
 
-.das .das-eco__core {
-  position: absolute; left: 50%; top: 43.8%; z-index: 2;
-  width: 22%; aspect-ratio: 1;
-  display: grid; place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, #0d1530 55%, #070b18);
-  box-shadow: 0 0 40px rgba(41, 214, 255, 0.25), 0 0 80px rgba(255, 62, 165, 0.12);
+/* Panel holográfico con el detalle de la especialidad elegida */
+.das .das-holo__panel {
+  --das-c: var(--das-cian);
+  position: absolute; left: 1rem; right: 1rem; bottom: 1rem; z-index: 4;
+  padding: 0.9rem 2.6rem 1rem 1rem; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--das-c) 55%, transparent);
+  background:
+    linear-gradient(color-mix(in srgb, var(--das-c) 10%, transparent) 1px, transparent 1px) 0 0 / 100% 6px,
+    rgba(6, 10, 24, 0.86);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px -8px color-mix(in srgb, var(--das-c) 60%, transparent), inset 0 0 20px color-mix(in srgb, var(--das-c) 10%, transparent);
+  animation: das-holo-panel 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.das .das-eco__ring {
-  position: absolute; inset: -6px; border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--das-cian), var(--das-violeta), var(--das-magenta), var(--das-dorado), var(--das-cian));
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-  animation: das-girar 9s linear infinite;
+.das .das-holo__panel[hidden] { display: none; }
+@keyframes das-holo-panel { from { opacity: 0; translate: 0 14px; clip-path: inset(0 0 100% 0); } to { opacity: 1; translate: 0 0; clip-path: inset(0); } }
+.das .das-holo__ptitle { font-size: 1.05rem; color: var(--das-c); }
+.das .das-holo__pdesc { margin-top: 0.2rem; font-size: 0.85rem; color: var(--das-tenue); }
+.das .das-holo__ptech { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+.das .das-holo__ptech li {
+  padding: 0.1rem 0.55rem; border-radius: 8px; font-size: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--das-c) 40%, transparent); background: rgba(238, 243, 255, 0.04);
 }
-.das .das-eco__initials { font-family: var(--das-titulos); font-weight: 700; font-size: clamp(1.4rem, 5cqi, 2.2rem); letter-spacing: 0.06em; }
-@keyframes das-girar { to { rotate: 360deg; } }
-
-.das .das-eco__areas { position: absolute; inset: 0; }
-.das .das-area { position: absolute; width: 38%; z-index: 3; }
-.das .das-area--web    { --das-c: var(--das-cian);    left: 1%;  top: calc(14.3% - var(--das-medal) / 2); }
-.das .das-area--movil  { --das-c: var(--das-magenta); right: 1%; top: calc(14.3% - var(--das-medal) / 2); }
-.das .das-area--datos  { --das-c: var(--das-verde);   left: 1%;  top: calc(62.9% - var(--das-medal) / 2); }
-.das .das-area--equipo { --das-c: var(--das-dorado);  right: 1%; top: calc(62.9% - var(--das-medal) / 2); }
-
-.das .das-area__link {
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.3rem;
-  color: var(--das-texto); text-decoration: none; border-radius: 14px; padding-bottom: 0.3rem;
-}
-.das .das-area__medal {
-  position: relative; display: grid; place-items: center;
-  width: var(--das-medal); height: var(--das-medal); border-radius: 50%;
-  color: var(--das-c);
-  background: radial-gradient(circle, #0e1631 60%, #080c1a);
-  box-shadow: 0 0 20px -2px color-mix(in srgb, var(--das-c) 55%, transparent);
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-.das .das-area__medal::before {
-  content: ""; position: absolute; inset: -2px; border-radius: 50%; padding: 2px;
-  background: linear-gradient(135deg, var(--das-c), var(--das-violeta));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-}
-.das .das-area__medal .das-svg { width: 1.7rem; height: 1.7rem; }
-.das .das-area__title { margin-top: 0.35rem; font-family: var(--das-titulos); font-weight: 600; font-size: 1rem; transition: color 0.3s; }
-.das .das-area__desc { font-size: 0.78rem; line-height: 1.45; color: var(--das-tenue); }
-.das .das-area__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; margin-top: 0.15rem; }
-.das .das-area__tags span {
-  padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--das-c) 40%, transparent);
-  color: color-mix(in srgb, var(--das-c) 80%, white);
-}
-.das .das-area__link:is(:hover, :focus-visible) .das-area__medal {
-  transform: scale(1.1);
-  box-shadow: 0 0 34px 2px color-mix(in srgb, var(--das-c) 70%, transparent);
-}
-.das .das-area__link:is(:hover, :focus-visible) .das-area__title { color: var(--das-c); }
-/* La conexión del área enfocada se ilumina */
-.das .das-eco:has(.das-area--web .das-area__link:is(:hover, :focus-visible)) .das-line--web .das-line__base,
-.das .das-eco:has(.das-area--movil .das-area__link:is(:hover, :focus-visible)) .das-line--movil .das-line__base,
-.das .das-eco:has(.das-area--datos .das-area__link:is(:hover, :focus-visible)) .das-line--datos .das-line__base,
-.das .das-eco:has(.das-area--equipo .das-area__link:is(:hover, :focus-visible)) .das-line--equipo .das-line__base {
-  stroke-width: 0.75; opacity: 1; filter: drop-shadow(0 0 1px #fff);
+.das .das-holo__ptech li.das-holo__tag { border-style: dashed; color: var(--das-tenue); }
+.das .das-holo__plink { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; font-weight: 500; color: var(--das-c); }
+.das .das-holo__plink::after { content: " →"; }
+.das .das-holo__close {
+  position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--das-borde); background: transparent; color: var(--das-texto);
 }
 
-/* Entrada animada del esquema */
-.das-js .das .das-eco .das-line__base { stroke-dasharray: 100; stroke-dashoffset: 100; }
-.das-js .das .das-eco .das-eco__core { opacity: 0; scale: 0.7; }
-.das-js .das .das-eco .das-area { opacity: 0; translate: 0 18px; }
-.das-js .das .das-eco.das-eco--in .das-line__base { animation: das-dibujar 1.1s ease-out forwards; }
-.das-js .das .das-eco.das-eco--in .das-eco__core { transition: opacity 0.6s 0.5s, scale 0.6s 0.5s; opacity: 1; scale: 1; }
-.das-js .das .das-eco.das-eco--in .das-area { transition: opacity 0.6s, translate 0.6s; opacity: 1; translate: 0 0; }
-.das-js .das .das-eco.das-eco--in .das-area--web { transition-delay: 0.9s; }
-.das-js .das .das-eco.das-eco--in .das-area--movil { transition-delay: 1.05s; }
-.das-js .das .das-eco.das-eco--in .das-area--datos { transition-delay: 1.2s; }
-.das-js .das .das-eco.das-eco--in .das-area--equipo { transition-delay: 1.35s; }
-@keyframes das-dibujar { to { stroke-dashoffset: 0; } }
+/* Sin canvas o sin JavaScript: las especialidades se muestran como lista */
+.das .das-holo:not(.das-holo--activo) { aspect-ratio: auto; padding: 1.2rem; }
+.das .das-holo:not(.das-holo--activo) .das-holo__labels { position: static; display: grid; gap: 0.6rem; }
+.das .das-holo:not(.das-holo--activo) .das-holo__label { position: static; translate: none; opacity: 1; width: 100%; }
+.das .das-holo:not(.das-holo--activo) .das-holo__hint { display: none; }
+.das .das-holo:not(.das-holo--activo) .das-holo__panel { position: relative; inset: auto; margin-top: 0.8rem; }
 
-/* Contenedor estrecho: centro arriba con línea hacia abajo y áreas en 2 columnas */
-@container das-eco (max-width: 439px) {
-  .das .das-eco { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; padding: 1.4rem 0.8rem 1rem; }
-  .das .das-eco__lines, .das .das-eco__orbit { display: none; }
-  .das .das-eco__core { position: relative; left: auto; top: auto; transform: none; width: 6.5rem; margin-bottom: 2.4rem; }
-  .das .das-eco__core::after {
-    content: ""; position: absolute; left: 50%; top: calc(100% + 6px); width: 2px; height: 2rem;
-    background: linear-gradient(var(--das-cian), var(--das-magenta)); translate: -50% 0;
-    box-shadow: 0 0 8px var(--das-cian);
-  }
-  .das .das-eco__areas { position: relative; inset: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 0.8rem; width: 100%; }
-  .das .das-area { position: static; width: auto; }
+/* Contenedor estrecho: escena más alta, etiquetas compactas y panel debajo de la escena */
+@container das-holo (max-width: 439px) {
+  .das .das-holo { aspect-ratio: auto; height: auto; display: flex; flex-direction: column; overflow: visible; }
+  .das .das-holo__canvas { position: relative; inset: auto; height: auto; aspect-ratio: 100 / 112; }
+  .das .das-holo__labels { bottom: auto; height: 0; }
+  .das .das-holo__chips { display: none; }
+  .das .das-holo__label { font-size: 0.78rem; padding: 0.25rem 0.5rem; }
+  .das .das-holo__hint { position: static; translate: none; text-align: center; padding: 0 0 0.9rem; }
+  .das .das-holo__panel { position: relative; left: auto; right: auto; bottom: auto; margin: 0 0.8rem 0.9rem; }
 }
 
 /* ---------- Filtros y tarjetas ---------- */
@@ -529,10 +506,7 @@ body { margin: 0; background: #04060d; }
 @media (min-width: 700px) { .das .das-dialog__shots { grid-template-columns: 1fr 1fr; } .das .das-dialog__shots--one { grid-template-columns: 1fr; } }
 
 /* Con un diálogo abierto se pausan las animaciones del fondo */
-.das-modal-open .das .das-bg__nebula,
-.das-modal-open .das .das-line__flow,
-.das-modal-open .das .das-eco__orbit,
-.das-modal-open .das .das-eco__ring { animation-play-state: paused; }
+.das-modal-open .das .das-bg__nebula { animation-play-state: paused; }
 
 /* ---------- Aparición al hacer scroll ---------- */
 .das-js .das .das-reveal { opacity: 0; translate: 0 22px; transition: opacity 0.7s ease, translate 0.7s ease; transition-delay: var(--das-delay, 0s); }
@@ -542,8 +516,5 @@ body { margin: 0; background: #04060d; }
 @media (prefers-reduced-motion: reduce) {
   .das *, .das *::before, .das *::after { animation: none !important; transition: none !important; }
   .das-js .das .das-reveal { opacity: 1; translate: none; }
-  .das-js .das .das-eco .das-line__base { stroke-dashoffset: 0; }
-  .das-js .das .das-eco .das-eco__core, .das-js .das .das-eco .das-area { opacity: 1; scale: none; translate: none; }
-  .das .das-line__flow { display: none; }
   .das .das-card { transform: none; }
 }
