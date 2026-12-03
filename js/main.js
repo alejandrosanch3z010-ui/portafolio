@@ -496,13 +496,17 @@
     }
 
     /* Las etiquetas HTML (botones accesibles) siguen la proyección de su estación */
+    function medirEtiquetas() {
+      est.forEach(function (e) { if (e.boton) { e.bw = e.boton.offsetWidth; e.bh = e.boton.offsetHeight; } });
+    }
     function colocarEtiquetas() {
       est.forEach(function (e) {
         if (!e.boton) return;
         if (!e.sr) { e.boton.style.opacity = '0'; return; }
         var detras = e.z > DIST + 0.6;
-        var y = e.sy + e.sr * 0.98;
-        e.boton.style.transform = 'translate(' + e.sx.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (0.92 + 0.1 * e.h).toFixed(3) + ')';
+        var m = 8, x = Math.max(e.bw / 2 + m, Math.min(W - e.bw / 2 - m, e.sx));
+        var y = Math.max(m, Math.min(H - e.bh - 34, e.sy + e.sr * 0.98));
+        e.boton.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (0.92 + 0.1 * e.h).toFixed(3) + ')';
         e.boton.style.opacity = (e.ap * (detras ? 0.55 : 1)).toFixed(2);
         e.boton.style.zIndex = detras ? '1' : '2';
         e.boton.classList.toggle('das-holo__label--hover', hover === e.id);
@@ -565,8 +569,11 @@
       DPR = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
       cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-      F = Math.min(W, H * 0.98) * 1.12;
-      RX = W < 420 ? 1.8 : 2.15; RY = W < 420 ? 1.8 : 1.75;
+      RX = W < 420 ? 1.65 : 2.15; RY = W < 420 ? 1.6 : 1.75;
+      /* la escala se limita para que las estaciones (aun acercadas por hover) quepan siempre en el recuadro */
+      var cerca = DIST - 1.1;
+      F = Math.min(W * 1.12, (W / 2 - 16) * cerca / (RX + 0.6), (H * 0.48 - 16) * cerca / (RY + 0.6), (H * 0.52 - 44) * cerca / (RY + 0.6));
+      medirEtiquetas();
       pedir();
     }
     function pedir() { pendiente = true; if (reducido) requestAnimationFrame(function () { if (pendiente) { pendiente = false; avanzar(0); cuadro(); } }); }
@@ -596,7 +603,7 @@
     if ('ResizeObserver' in window) new ResizeObserver(ajustar).observe(cv); else window.addEventListener('resize', ajustar);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { enVista = en[0].isIntersecting; }).observe(holo);
     ajustar();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pedir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medirEtiquetas(); pedir(); });
     if (reducido) { t = 4; pedir(); } else requestAnimationFrame(bucle);
   }
 
