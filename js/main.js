@@ -54,6 +54,78 @@
     }, { passive: true });
   }
 
+  /* ---------- Fondo del Hotel Nébula: estrellas en canvas y estrellas fugaces ---------- */
+  var lienzo = raiz.querySelector('.das-bg__stars');
+  var nebulosa = raiz.querySelector('.das-bg__nebula');
+  if (lienzo && lienzo.getContext) {
+    var ctx = lienzo.getContext('2d');
+    var estrellas = [], fugaces = [];
+    var ajustar = function () {
+      lienzo.width = window.innerWidth;
+      lienzo.height = window.innerHeight;
+    };
+    ajustar();
+    for (var k = 0; k < 170; k++) {
+      estrellas.push({
+        x: Math.random() * lienzo.width, y: Math.random() * lienzo.height,
+        r: Math.random() * 1.5 + 0.35, s: Math.random() * 0.045 + 0.018, a: Math.random() * 6,
+        vx: (Math.random() - 0.5) * 0.06, vy: (Math.random() - 0.5) * 0.06
+      });
+    }
+    var pintarEstrellas = function (mover) {
+      estrellas.forEach(function (st) {
+        if (mover) {
+          st.a += st.s; st.x += st.vx; st.y += st.vy;
+          if (st.x < -5) st.x = lienzo.width + 5; if (st.x > lienzo.width + 5) st.x = -5;
+          if (st.y < -5) st.y = lienzo.height + 5; if (st.y > lienzo.height + 5) st.y = -5;
+        }
+        var op = (Math.sin(st.a) + 1) / 2 * 0.85 + 0.18;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + op.toFixed(3) + ')';
+        ctx.fill();
+      });
+    };
+    if (reducido) {
+      pintarEstrellas(false);
+      window.addEventListener('resize', function () { ajustar(); pintarEstrellas(false); });
+    } else {
+      window.addEventListener('resize', ajustar);
+      var cuadroCielo = function () {
+        if (!html.classList.contains('das-modal-open')) {
+          ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+          pintarEstrellas(true);
+          if (Math.random() < 0.006 && fugaces.length < 2) {
+            fugaces.push({
+              x: Math.random() * lienzo.width * 0.7, y: Math.random() * lienzo.height * 0.35,
+              len: 90 + Math.random() * 70, speed: 7 + Math.random() * 5,
+              angle: Math.PI / 4 + (Math.random() * 0.3 - 0.15), life: 1
+            });
+          }
+          fugaces.forEach(function (f) {
+            f.x += Math.cos(f.angle) * f.speed; f.y += Math.sin(f.angle) * f.speed; f.life -= 0.018;
+            var cx = f.x - Math.cos(f.angle) * f.len, cy = f.y - Math.sin(f.angle) * f.len;
+            var g = ctx.createLinearGradient(f.x, f.y, cx, cy);
+            g.addColorStop(0, 'rgba(255,209,102,' + Math.max(f.life, 0) + ')');
+            g.addColorStop(1, 'rgba(255,209,102,0)');
+            ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(cx, cy); ctx.stroke();
+          });
+          fugaces = fugaces.filter(function (f) { return f.life > 0 && f.x < lienzo.width + 120 && f.y < lienzo.height + 120; });
+        }
+        requestAnimationFrame(cuadroCielo);
+      };
+      requestAnimationFrame(cuadroCielo);
+    }
+  }
+  /* La nebulosa se desplaza un poco con el mouse (paralaje) */
+  if (nebulosa && mouseReal && !reducido) {
+    window.addEventListener('pointermove', function (e) {
+      nebulosa.style.setProperty('--das-nx', ((e.clientX / window.innerWidth - 0.5) * 30).toFixed(1) + 'px');
+      nebulosa.style.setProperty('--das-ny', ((e.clientY / window.innerHeight - 0.5) * 30).toFixed(1) + 'px');
+    }, { passive: true });
+  }
+
   /* ---------- Entrada del esquema del hero ---------- */
   var eco = raiz.querySelector('.das-eco');
   if (eco) requestAnimationFrame(function () { eco.classList.add('das-eco--in'); });
