@@ -20,7 +20,8 @@ Portafolio web individual: carta de presentación técnica con mis proyectos, ha
 2. **Proyectos:** 7 proyectos con filtros por tipo, captura en marco de navegador, problema, mi parte, tecnologías y enlaces. Mala Fama Games y PeopleLink tienen vista detallada con arquitectura, retos y resultados.
 3. **Habilidades:** azulejos agrupados por área (lenguajes, web y móvil, bases de datos, herramientas e idiomas), sin barras de porcentaje; lo que sigo aprendiendo lleva borde punteado.
 4. **Trayectoria:** perfil profesional con datos clave, línea de tiempo con formación, servicio social, actividades y trabajo, más una nota honesta sobre certificaciones.
-5. **Contacto:** formulario validado con JavaScript que abre el cliente de correo (mailto).
+5. **Mi universo musical:** mi playlist principal con el reproductor oficial de Spotify (embed), mis estadísticas y géneros del Wrapped 2026, mi top 5 de artistas, mis álbumes más escuchados en abanico, mi historia musical por año y una playlist para cada momento (cantar, manejar de noche, Minecraft, estudiar…). Sin API ni tokens: solo enlaces y el reproductor público de Spotify.
+6. **Contacto:** formulario validado con JavaScript que abre el cliente de correo (mailto).
 
 ## Tecnologías
 

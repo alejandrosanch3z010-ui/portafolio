@@ -334,6 +334,162 @@ body { margin: 0; background: #04060d; }
   .das .das-holo__panel { position: relative; left: auto; right: auto; bottom: auto; margin: 0 0.8rem 0.9rem; }
 }
 
+/* ---------- Mi universo musical ---------- */
+.das .das-music__main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.das .das-music__side { display: grid; gap: 1.2rem; }
+.das .das-music__sub { margin: 3rem 0 1.2rem; font-size: 1.2rem; }
+.das .das-music__note { margin-top: 1.4rem; font-size: 0.8rem; color: var(--das-tenue); }
+
+/* Reproductor: marco neón alrededor del reproductor oficial */
+.das .das-player {
+  position: relative; margin: 0; padding: 1rem; border-radius: 22px;
+  background: linear-gradient(160deg, rgba(155, 123, 255, 0.16), rgba(41, 214, 255, 0.06) 45%, rgba(255, 62, 165, 0.12)), var(--das-panel);
+  border: 1px solid rgba(155, 123, 255, 0.35);
+  box-shadow: 0 0 40px -12px rgba(155, 123, 255, 0.6), inset 0 0 30px rgba(41, 214, 255, 0.06);
+}
+.das .das-player__head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+.das .das-player__head figcaption { display: grid; flex: 1; min-width: 0; }
+.das .das-player__head strong { font-family: var(--das-titulos); font-size: 1.05rem; }
+.das .das-player__kicker { font-size: 0.75rem; color: var(--das-tenue); }
+.das .das-player__disc {
+  flex: none; width: 3rem; height: 3rem; border-radius: 50%;
+  background: radial-gradient(circle, var(--das-fondo) 0 14%, var(--das-magenta) 15% 22%, #111 23% 100%),
+              repeating-radial-gradient(circle, transparent 0 2px, rgba(255, 255, 255, 0.06) 3px 4px);
+  background-blend-mode: screen;
+  box-shadow: 0 0 18px -2px rgba(255, 62, 165, 0.7);
+  animation: das-giro 6s linear infinite;
+}
+.das .das-player__embed { display: block; width: 100%; border: 0; border-radius: 12px; background: #121212; }
+@keyframes das-giro { to { rotate: 360deg; } }
+
+/* Ecualizador decorativo */
+.das .das-eq { display: flex; align-items: flex-end; gap: 3px; height: 1.6rem; }
+.das .das-eq i {
+  width: 4px; height: 100%; border-radius: 2px; transform-origin: bottom;
+  background: linear-gradient(var(--das-magenta), var(--das-cian));
+  animation: das-eq 1.1s ease-in-out infinite alternate;
+}
+.das .das-eq i:nth-child(2) { animation-duration: 0.8s; animation-delay: -0.3s; }
+.das .das-eq i:nth-child(3) { animation-duration: 1.3s; animation-delay: -0.6s; }
+.das .das-eq i:nth-child(4) { animation-duration: 0.9s; animation-delay: -0.2s; }
+.das .das-eq i:nth-child(5) { animation-duration: 1.2s; animation-delay: -0.8s; }
+@keyframes das-eq { from { scale: 1 0.2; } to { scale: 1 1; } }
+
+/* Estadísticas del Wrapped */
+.das .das-mstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.das .das-mstats li {
+  padding: 0.9rem 1rem; border-radius: 14px; font-size: 0.82rem; color: var(--das-tenue);
+  border: 1px solid var(--das-borde); background: var(--das-panel);
+}
+.das .das-mstats__num {
+  display: block; font-family: var(--das-titulos); font-size: 1.6rem; font-weight: 700; color: var(--das-texto);
+  background: linear-gradient(90deg, var(--das-cian), var(--das-violeta), var(--das-magenta));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* Géneros */
+.das .das-genres { padding: 1.1rem 1.2rem 1.2rem; }
+.das .das-genres h3 { font-size: 1rem; margin-bottom: 0.8rem; }
+.das .das-genres__list { display: flex; flex-wrap: wrap; gap: 0.5rem; counter-reset: das-g; }
+.das .das-genres__list li {
+  counter-increment: das-g; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--das-g) 55%, transparent);
+  background: color-mix(in srgb, var(--das-g) 10%, transparent);
+  box-shadow: 0 0 14px -6px var(--das-g);
+}
+.das .das-genres__list li::before { content: counter(das-g) " "; color: var(--das-g); font-weight: 600; }
+
+/* Top artistas */
+.das .das-artists { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.das .das-artist {
+  position: relative; display: grid; justify-items: center; gap: 0.2rem; padding: 1.2rem 0.6rem 1rem;
+  border-radius: 18px; text-align: center; text-decoration: none; color: var(--das-texto);
+  border: 1px solid var(--das-borde); background: var(--das-panel);
+  transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+.das .das-artist img {
+  position: relative; z-index: 1; width: min(100%, 7.5rem); aspect-ratio: 1; height: auto; object-fit: cover;
+  border-radius: 50%; border: 2px solid rgba(238, 243, 255, 0.2); margin-bottom: 0.6rem;
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.das .das-artist__vinyl {
+  position: absolute; top: 1.2rem; left: 50%; width: min(70%, 7.5rem); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, var(--das-magenta) 0 12%, #0a0a0a 13% 100%),
+              repeating-radial-gradient(circle, transparent 0 3px, rgba(255, 255, 255, 0.07) 4px 5px);
+  background-blend-mode: screen;
+  transition: opacity 0.3s, translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: das-giro 3s linear infinite paused;
+}
+.das .das-artist strong { font-family: var(--das-titulos); font-size: 1rem; }
+.das .das-artist__song { font-size: 0.78rem; color: var(--das-tenue); }
+.das .das-artist__song::before { content: "♪ "; color: var(--das-cian); }
+.das .das-artist__rank {
+  position: absolute; top: 0.6rem; left: 0.8rem; font-family: var(--das-titulos); font-size: 1.3rem; font-weight: 700;
+  color: transparent; -webkit-text-stroke: 1px var(--das-cian);
+}
+.das .das-artist:hover, .das .das-artist:focus-visible {
+  border-color: rgba(255, 62, 165, 0.6); translate: 0 -4px;
+  box-shadow: 0 14px 30px -14px rgba(255, 62, 165, 0.7), 0 0 24px -10px rgba(41, 214, 255, 0.6);
+}
+.das .das-artist:hover img, .das .das-artist:focus-visible img { translate: -18% 0; }
+.das .das-artist:hover .das-artist__vinyl, .das .das-artist:focus-visible .das-artist__vinyl { opacity: 1; translate: -32% 0; animation-play-state: running; }
+
+/* Álbumes en abanico + historia */
+.das .das-music__duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; margin-top: 3rem; }
+.das .das-albums, .das .das-mtime { padding: 1.3rem 1.4rem 1.5rem; }
+.das .das-albums h3, .das .das-mtime h3 { font-size: 1.05rem; margin-bottom: 1.1rem; }
+.das .das-albums__fan { position: relative; height: 15rem; }
+.das .das-albums__fan li { position: absolute; top: 0.5rem; left: 50%; width: 9.5rem; transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.das .das-albums__fan li:nth-child(1) { z-index: 3; translate: -50% 0; }
+.das .das-albums__fan li:nth-child(2) { z-index: 2; translate: -80% 0.6rem; rotate: -9deg; }
+.das .das-albums__fan li:nth-child(3) { z-index: 1; translate: -20% 0.6rem; rotate: 9deg; }
+.das .das-albums__fan:hover li:nth-child(2), .das .das-albums__fan:focus-within li:nth-child(2) { translate: -150% 0.9rem; rotate: -12deg; }
+.das .das-albums__fan:hover li:nth-child(3), .das .das-albums__fan:focus-within li:nth-child(3) { translate: 50% 0.9rem; rotate: 12deg; }
+.das .das-albums__fan a { display: block; text-decoration: none; color: var(--das-texto); }
+.das .das-albums__fan img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.das .das-albums__fan a span { display: grid; margin-top: 0.5rem; font-size: 0.74rem; color: var(--das-tenue); text-align: center; opacity: 0; transition: opacity 0.3s; }
+.das .das-albums__fan strong { font-size: 0.8rem; color: var(--das-texto); }
+.das .das-albums__fan li:nth-child(1) a span { opacity: 1; }
+.das .das-albums__fan:hover li a span, .das .das-albums__fan:focus-within li a span { opacity: 0; }
+.das .das-albums__fan li:hover, .das .das-albums__fan li:focus-within { z-index: 4; }
+.das .das-albums__fan li:hover a span, .das .das-albums__fan li:focus-within a span { opacity: 1; }
+.das .das-albums__fan a:hover img, .das .das-albums__fan a:focus-visible img { box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.9), 0 0 22px -4px var(--das-magenta); }
+
+.das .das-mtime__list { display: grid; gap: 0.7rem; }
+.das .das-mtime__list li { display: grid; grid-template-columns: 3.6rem 1fr; align-items: baseline; font-size: 0.9rem; color: var(--das-tenue); }
+.das .das-mtime__year { font-family: var(--das-titulos); font-weight: 700; color: var(--das-cian); }
+.das .das-mtime__list li:last-child { color: var(--das-texto); }
+.das .das-mtime__list li:last-child .das-mtime__year { color: var(--das-magenta); }
+
+/* Momentos */
+.das .das-moments { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.9rem; }
+.das .das-moment {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; align-items: center; height: 100%;
+  padding: 0.95rem 1rem; border-radius: 14px; text-decoration: none; color: var(--das-texto);
+  border: 1px solid color-mix(in srgb, var(--das-m) 30%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--das-m) 12%, transparent), transparent 70%), var(--das-panel);
+  transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+.das .das-moment .das-svg { grid-row: span 2; width: 1.7rem; height: 1.7rem; color: var(--das-m); filter: drop-shadow(0 0 6px var(--das-m)); }
+.das .das-moment strong { font-size: 0.92rem; }
+.das .das-moment span { font-size: 0.78rem; color: var(--das-tenue); overflow-wrap: anywhere; }
+.das .das-moment:hover, .das .das-moment:focus-visible { border-color: var(--das-m); translate: 0 -3px; box-shadow: 0 0 22px -8px var(--das-m); }
+
+@media (max-width: 960px) {
+  .das .das-music__main, .das .das-music__duo { grid-template-columns: 1fr; }
+  .das .das-artists { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+}
+@media (max-width: 480px) {
+  .das .das-albums__fan li { width: 7.5rem; }
+  .das .das-albums__fan { height: 12.5rem; }
+}
+.das-modal-open .das .das-eq i, .das-modal-open .das .das-player__disc { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .das .das-eq i, .das .das-player__disc, .das .das-artist__vinyl { animation: none; }
+  .das .das-eq i { scale: 1 0.6; }
+}
+
 /* ---------- Filtros y tarjetas ---------- */
 .das .das-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
 .das .das-filter {
